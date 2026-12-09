@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Valhalla | Auditoría de calidad y seguridad de software</title>
+  <meta name="description" content="Auditamos tu código, detectamos riesgos antes de que lleguen a producción y te ayudamos a lanzar software confiable.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0D121C',
+            surface: '#1C2333',
+            footer: '#1E293B',
+            accent: '#D6F98A',
+            text: '#FFFFFF',
+            muted: '#8A93A6',
+            'on-accent': '#0D121C',
+            error: '#FF6B6B'
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif']
+          },
+          borderRadius: {
+            pill: '999px',
+            card: '24px'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-bg bg-[radial-gradient(circle_40rem_at_10%_0%,color-mix(in_srgb,theme(colors.accent)_10%,transparent),transparent)] bg-no-repeat font-sans leading-normal text-text">
+  <a class="sr-only rounded-pill bg-accent font-semibold text-on-accent no-underline focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:px-5 focus:py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="#main-content">Saltar al contenido</a>
+
+  <header class="flex flex-wrap items-center justify-between gap-4 px-[max(1.25rem,calc((100%_-_75rem)/2))] py-5" id="home">
+    <a class="text-2xl font-bold leading-normal text-text no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="#home">Valhalla</a>
+
+    <input class="peer sr-only lg:hidden" type="checkbox" id="menu-toggle">
+    <label class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-pill text-text hover:text-accent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-accent lg:hidden" for="menu-toggle">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" y1="6" x2="20" y2="6"/>
+        <line x1="4" y1="12" x2="20" y2="12"/>
+        <line x1="4" y1="18" x2="20" y2="18"/>
+      </svg>
+      <span class="sr-only">Menú</span>
+    </label>
+
+    <nav class="hidden w-full peer-checked:block lg:block lg:w-auto" aria-label="Principal">
+      <ul class="m-0 list-none p-0 lg:flex lg:gap-8">
+        <li><a class="block py-3 text-[0.9375rem] font-medium text-text no-underline hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:py-2" href="#home">Inicio</a></li>
+        <li><a class="block py-3 text-[0.9375rem] font-medium text-text no-underline hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:py-2" href="#about">Nosotros</a></li>
+        <li><a class="block py-3 text-[0.9375rem] font-medium text-text no-underline hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:py-2" href="#services">Servicios</a></li>
+        <li><a class="block py-3 text-[0.9375rem] font-medium text-text no-underline hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:py-2" href="#faq">Preguntas</a></li>
+        <li><a class="block py-3 text-[0.9375rem] font-medium text-text no-underline hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:py-2" href="#testimonials">Testimonios</a></li>
+        <li><a class="block py-3 text-[0.9375rem] font-medium text-text no-underline hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent lg:py-2" href="#pricing">Precios</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="px-[max(1.25rem,calc((100%_-_75rem)/2))] py-16 text-center lg:py-24" aria-labelledby="hero-title">
+      <h1 class="mb-6 mt-0 text-[2rem] font-bold leading-[1.15] md:text-[3rem] lg:text-[3.75rem]" id="hero-title">
+        <span class="text-accent">Soluciones inteligentes para hacer crecer</span>
+        tu negocio en línea
+      </h1>
+      <p class="mx-auto mb-8 mt-0 max-w-xl text-lg leading-normal text-muted">Auditamos tu código, detectamos riesgos antes de que lleguen a producción y te ayudamos a lanzar software confiable.</p>
+      <form class="mx-auto flex max-w-[30rem] rounded-pill border border-muted p-1 has-[:user-invalid]:border-error">
+        <label class="sr-only" for="hero-email">Correo electrónico</label>
+        <input class="min-w-0 flex-1 rounded-pill border-0 bg-transparent py-2 pl-3 pr-0 text-text placeholder:text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" type="email" id="hero-email" name="email" placeholder="tu@correo.com" autocomplete="email" required>
+        <button class="inline-flex cursor-pointer items-center gap-2 rounded-pill border-0 bg-accent px-5 py-3 font-semibold text-on-accent no-underline hover:bg-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" type="submit">Suscribirme</button>
+      </form>
+    </section>
+
+    <section class="grid items-center gap-10 px-[max(1.25rem,calc((100%_-_75rem)/2))] py-16 md:grid-cols-2 md:gap-16 lg:py-24" id="about" aria-labelledby="about-title">
+      <div>
+        <p class="mb-4 mt-0 inline-block rounded-pill bg-surface px-3.5 py-1 text-[0.8125rem] font-medium text-accent">Nosotros</p>
+        <h2 class="mb-4 mt-0 text-[1.75rem] font-semibold leading-[1.2] md:text-[2.25rem]" id="about-title">El mejor lugar para auditar tu software</h2>
+        <p class="mb-8 mt-0 text-muted">Combinamos revisiones humanas y herramientas automáticas para encontrar errores, vulnerabilidades y deuda técnica. Te entregamos un reporte claro, con prioridades y pasos concretos para corregir.</p>
+        <a class="inline-flex cursor-pointer items-center gap-2 rounded-pill border-0 bg-accent px-5 py-3 font-semibold text-on-accent no-underline hover:bg-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="#services">
+          Conoce más
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8l4 4-4 4"/>
+            <path d="M2 12h20"/>
+          </svg>
+        </a>
+      </div>
+      <img class="w-full rounded-card" src="assets/img/about-developer.jpg" alt="Persona programando en una laptop con código en la pantalla mientras revisa su celular." width="1200" height="900">
+    </section>
+
+    <section class="grid gap-10 px-[max(1.25rem,calc((100%_-_75rem)/2))] py-16 md:grid-cols-2 md:items-start md:gap-16 lg:py-24" id="services" aria-labelledby="services-title">
+      <header>
+        <p class="mb-4 mt-0 inline-block rounded-pill bg-surface px-3.5 py-1 text-[0.8125rem] font-medium text-accent">Cómo funciona</p>
+        <h2 class="mb-4 mt-0 text-[1.75rem] font-semibold leading-[1.2] md:text-[2.25rem]" id="services-title">Acompañamos a equipos en toda Latinoamérica</h2>
+        <p class="m-0 text-muted">Startups, agencias y áreas de TI confían en nosotros para mantener su software sano mientras crecen.</p>
+      </header>
+      <ul class="m-0 grid list-none gap-8 p-0">
+        <li class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+          <svg class="row-span-2 h-10 w-10 rounded-pill bg-accent p-2 text-on-accent" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          <h3 class="m-0 text-lg font-semibold leading-normal">Publicación</h3>
+          <p class="m-0 text-muted">Planea, revisa y publica cada versión con controles de calidad automáticos.</p>
+        </li>
+        <li class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+          <svg class="row-span-2 h-10 w-10 rounded-pill bg-accent p-2 text-on-accent" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+            <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+          </svg>
+          <h3 class="m-0 text-lg font-semibold leading-normal">Analítica</h3>
+          <p class="m-0 text-muted">Mide el rendimiento de tu aplicación y recibe reportes fáciles de entender.</p>
+        </li>
+        <li class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+          <svg class="row-span-2 h-10 w-10 rounded-pill bg-accent p-2 text-on-accent" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3H6a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3h12a3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/>
+          </svg>
+          <h3 class="m-0 text-lg font-semibold leading-normal">Acompañamiento</h3>
+          <p class="m-0 text-muted">Un auditor asignado resuelve tus dudas y revisa contigo cada hallazgo.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="grid grid-cols-1 gap-12 px-[max(1.25rem,calc((100%_-_75rem)/2))] py-16 md:grid-cols-2 md:items-start md:gap-16 lg:py-24" id="faq" aria-labelledby="faq-title">
+      <h2 class="sr-only" id="faq-title">Preguntas frecuentes</h2>
+      <div>
+        <details class="group border-b border-surface first:border-t">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-medium hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+            ¿Cómo me registro en el servicio?
+            <svg class="h-6 w-6 shrink-0 rounded-pill bg-accent p-[0.3rem] text-on-accent group-open:rotate-45" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </summary>
+          <p class="mb-5 mt-0 text-muted">Déjanos tu correo y un asesor te contactará en menos de 24 horas.</p>
+        </details>
+        <details class="group border-b border-surface first:border-t">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-medium hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+            ¿Qué debo preparar antes de empezar?
+            <svg class="h-6 w-6 shrink-0 rounded-pill bg-accent p-[0.3rem] text-on-accent group-open:rotate-45" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </summary>
+          <p class="mb-5 mt-0 text-muted">Acceso de lectura a tu repositorio y una breve descripción de tu producto.</p>
+        </details>
+        <details class="group border-b border-surface first:border-t">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-medium hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent [&::-webkit-details-marker]:hidden">
+            ¿Mi empresa necesita un equipo técnico propio?
+            <svg class="h-6 w-6 shrink-0 rounded-pill bg-accent p-[0.3rem] text-on-accent group-open:rotate-45" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </summary>
+          <p class="mb-5 mt-0 text-muted">No. Nuestro reporte está pensado para que cualquier persona del negocio entienda las prioridades.</p>
+        </details>
+      </div>
+
+      <aside aria-labelledby="newsletter-title">
+        <h3 class="mb-4 mt-0 text-[1.75rem] font-semibold leading-[1.2] md:text-[2.25rem]" id="newsletter-title">¿Cómo podemos ayudarte?</h3>
+        <p class="mb-8 mt-0 text-muted">Suscríbete a nuestro boletín y recibe novedades sobre seguridad y buenas prácticas.</p>
+        <form class="flex max-w-[30rem] rounded-pill border border-muted p-1 has-[:user-invalid]:border-error">
+          <label class="sr-only" for="newsletter-email">Correo electrónico</label>
+          <input class="min-w-0 flex-1 rounded-pill border-0 bg-transparent py-2 pl-3 pr-0 text-text placeholder:text-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" type="email" id="newsletter-email" name="email" placeholder="tu@correo.com" autocomplete="email" required>
+          <button class="inline-flex cursor-pointer items-center gap-2 rounded-pill border-0 bg-accent px-5 py-3 font-semibold text-on-accent no-underline hover:bg-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" type="submit">Suscribirme</button>
+        </form>
+      </aside>
+    </section>
+
+    <section class="grid gap-8 px-[max(1.25rem,calc((100%_-_75rem)/2))] py-16 md:grid-cols-[minmax(0,1fr)_auto] md:items-end lg:py-24" id="testimonials" aria-labelledby="testimonials-title">
+      <header>
+        <p class="mb-4 mt-0 inline-block rounded-pill bg-surface px-3.5 py-1 text-[0.8125rem] font-medium text-accent">Testimonios</p>
+        <h2 class="m-0 text-[1.75rem] font-semibold leading-[1.2] md:text-[2.25rem]" id="testimonials-title">Lo que dicen nuestros clientes</h2>
+      </header>
+
+      <div class="group/track grid snap-x snap-mandatory auto-cols-[85%] grid-flow-col gap-4 overflow-x-auto pb-4 [scrollbar-color:theme(colors.muted)_transparent] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:col-span-full md:auto-cols-[60%] lg:auto-cols-[38%]">
+        <figure class="group/card m-0 snap-start scroll-mt-32 rounded-card bg-surface p-6 text-text target:bg-accent target:text-on-accent group-[:not(:has(:target))]/track:bg-accent group-[:not(:has(:target))]/track:text-on-accent" id="testimonial-1">
+          <figcaption class="mb-4 grid grid-cols-[auto_1fr] gap-x-3">
+            <img class="row-span-2 h-14 w-14 rounded-pill object-cover" src="assets/img/avatar-amelia.jpg" alt="" width="160" height="160">
+            <span class="self-end font-semibold">Amelia Ortiz</span>
+            <span class="self-start text-sm leading-normal text-muted group-target/card:text-on-accent group-[:not(:has(:target))]/track:text-on-accent">Gerente general</span>
+          </figcaption>
+          <blockquote class="m-0 text-muted group-target/card:text-on-accent group-[:not(:has(:target))]/track:text-on-accent">
+            <p class="m-0">Encontraron en una semana problemas que llevábamos meses sin ver. El reporte fue clarísimo.</p>
+          </blockquote>
+        </figure>
+        <figure class="group/card m-0 snap-start scroll-mt-32 rounded-card bg-surface p-6 text-text target:bg-accent target:text-on-accent" id="testimonial-2">
+          <figcaption class="mb-4 grid grid-cols-[auto_1fr] gap-x-3">
+            <img class="row-span-2 h-14 w-14 rounded-pill object-cover" src="assets/img/avatar-jacobo.jpg" alt="" width="160" height="160">
+            <span class="self-end font-semibold">Jacobo Restrepo</span>
+            <span class="self-start text-sm leading-normal text-muted group-target/card:text-on-accent">CTO</span>
+          </figcaption>
+          <blockquote class="m-0 text-muted group-target/card:text-on-accent">
+            <p class="m-0">Su revisión nos ayudó a lanzar la nueva versión sin incidentes. Ahora auditamos cada trimestre.</p>
+          </blockquote>
+        </figure>
+        <figure class="group/card m-0 snap-start scroll-mt-32 rounded-card bg-surface p-6 text-text target:bg-accent target:text-on-accent" id="testimonial-3">
+          <figcaption class="mb-4 grid grid-cols-[auto_1fr] gap-x-3">
+            <img class="row-span-2 h-14 w-14 rounded-pill object-cover" src="assets/img/avatar-mariana.jpg" alt="" width="160" height="160">
+            <span class="self-end font-semibold">Mariana Quintero</span>
+            <span class="self-start text-sm leading-normal text-muted group-target/card:text-on-accent">Líder de producto</span>
+          </figcaption>
+          <blockquote class="m-0 text-muted group-target/card:text-on-accent">
+            <p class="m-0">Por fin un reporte técnico que todo el equipo entiende. Las prioridades quedaron claras desde el día uno.</p>
+          </blockquote>
+        </figure>
+      </div>
+
+      <ul class="m-0 flex list-none justify-center gap-3 p-0 md:col-start-2 md:row-start-1">
+        <li><a class="flex h-11 w-11 items-center justify-center rounded-pill bg-surface font-semibold text-text no-underline hover:bg-accent hover:text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="#testimonial-1"><span class="sr-only">Testimonio </span>1</a></li>
+        <li><a class="flex h-11 w-11 items-center justify-center rounded-pill bg-surface font-semibold text-text no-underline hover:bg-accent hover:text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="#testimonial-2"><span class="sr-only">Testimonio </span>2</a></li>
+        <li><a class="flex h-11 w-11 items-center justify-center rounded-pill bg-surface font-semibold text-text no-underline hover:bg-accent hover:text-on-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="#testimonial-3"><span class="sr-only">Testimonio </span>3</a></li>
+      </ul>
+    </section>
+
+    <section id="pricing" class="px-5 py-16 font-sans lg:py-24" aria-labelledby="pricing-title">
+      <div class="mx-auto max-w-[75rem]">
+        <header class="mb-10">
+          <p class="mb-4 mt-0 inline-block rounded-pill bg-surface px-3.5 py-1 text-[0.8125rem] font-medium text-accent">Precios</p>
+          <h2 class="m-0 text-[1.75rem] font-semibold leading-[1.2] md:text-[2.25rem]" id="pricing-title">Planes para cada etapa de tu equipo</h2>
+        </header>
+
+        <ul class="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
+          <li class="flex flex-col rounded-card bg-surface p-8">
+            <h3 class="m-0 text-xl font-semibold">Básico</h3>
+            <p class="mb-0 mt-4">
+              <span class="block text-4xl font-bold">40 USD</span>
+              <span class="text-muted">por repositorio al mes</span>
+            </p>
+            <ul class="my-8 flex-1 list-none space-y-3 p-0 text-muted">
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                Revisión automática de errores y vulnerabilidades
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                Reporte con prioridades y pasos para corregir
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                Respuesta de un asesor en menos de 24 horas
+              </li>
+            </ul>
+            <a class="rounded-pill bg-accent px-5 py-3 text-center font-semibold text-on-accent no-underline hover:bg-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="#faq">Elegir plan</a>
+          </li>
+
+          <li class="flex flex-col rounded-card bg-accent p-8 text-on-accent">
+            <h3 class="m-0 flex flex-wrap items-center gap-3 text-xl font-semibold">
+              Pro
+              <span class="rounded-pill bg-bg px-3 py-1 text-[0.8125rem] font-medium leading-normal text-accent">Más popular</span>
+            </h3>
+            <p class="mb-0 mt-4">
+              <span class="block text-4xl font-bold">70 USD</span>
+              <span>por repositorio al mes</span>
+            </p>
+            <ul class="my-8 flex-1 list-none space-y-3 p-0">
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                Todo lo del plan Básico
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                Revisión humana de cada hallazgo
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                Controles de calidad en cada publicación
+              </li>
+            </ul>
+            <a class="rounded-pill bg-bg px-5 py-3 text-center font-semibold text-text no-underline hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-bg" href="#faq">Elegir plan</a>
+          </li>
+
+          <li class="flex flex-col rounded-card bg-surface p-8 sm:col-span-2 lg:col-span-1">
+            <h3 class="m-0 text-xl font-semibold">Empresa</h3>
+            <p class="mb-0 mt-4">
+              <span class="block text-4xl font-bold">110 USD</span>
+              <span class="text-muted">por repositorio al mes</span>
+            </p>
+            <ul class="my-8 flex-1 list-none space-y-3 p-0 text-muted">
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                Todo lo del plan Pro
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                Un auditor asignado a tu equipo
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+                Reportes de rendimiento de tu aplicación
+              </li>
+            </ul>
+            <a class="rounded-pill bg-accent px-5 py-3 text-center font-semibold text-on-accent no-underline hover:bg-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="#faq">Elegir plan</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="flex flex-col items-center gap-4 bg-footer px-[max(1.25rem,calc((100%_-_75rem)/2))] py-8 text-center lg:flex-row lg:justify-between">
+    <p class="m-0 text-sm leading-normal text-muted">© 2026 Valhalla. Todos los derechos reservados.</p>
+    <nav aria-label="Pie de página">
+      <ul class="m-0 flex list-none flex-wrap justify-center gap-x-6 gap-y-2 p-0">
+        <li><a class="flex items-center gap-1.5 py-1 text-muted no-underline hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="#about">Nosotros</a></li>
+        <li><a class="flex items-center gap-1.5 py-1 text-muted no-underline hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="#services">Servicios</a></li>
+        <li><a class="flex items-center gap-1.5 py-1 text-muted no-underline hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="#testimonials">Testimonios</a></li>
+        <li>
+          <a class="flex items-center gap-1.5 py-1 text-muted no-underline hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="#home">
+            Volver arriba
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m5 12 7-7 7 7"/>
+              <path d="M12 19V5"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>
